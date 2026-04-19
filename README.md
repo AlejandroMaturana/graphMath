@@ -1,4 +1,4 @@
-# 📈 GraphMatematic — Graficador de Funciones Matemáticas
+# 📈 graphMath — Graficador de Funciones Matemáticas
 
 > Una aplicación web de página única (SPA vanilla) para graficar funciones matemáticas en el navegador. Interfaz moderna con Canvas API, renderizado en tiempo real y exportación de gráficos. Sin dependencias, sin servidor, solo HTML + JS + CSS.
 
@@ -15,7 +15,7 @@
 
 ## 🌟 Características Clave
 
-GraphMatematic es una herramienta de visualización matemática diseñada con precisión:
+GraphMath es una herramienta de visualización matemática diseñada con precisión:
 
 - 🧮 **Evaluación de Expresiones**: Soporte completo para funciones JavaScript/Math (`Math.sin`, `Math.cos`, `Math.log`, `Math.exp`, etc.).
 - 🎨 **Renderizado en Canvas**: Gráficos de alta calidad con soporte HiDPI y escalado automático por devicePixelRatio.
@@ -63,7 +63,7 @@ Ningún requisito adicional. Solo necesitas un navegador web moderno (Chrome, Fi
 ## 📂 Estructura del Proyecto
 
 ```
-graphMatematic/
+graphMath/
 │
 ├── index.html              # Punto de entrada / Interfaz de usuario
 ├── assets/
