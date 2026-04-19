@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Graficador de función — Página única</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  
+  <body>
+    <div class="app">
+      <div class="panel">
+        <h1>Graficador interactivo de funciones</h1>
+        <div>
+          <label for="expr"
+            >Función f(x) — expresión en JavaScript (use Math.* o funciones
+            simples)</label
+          >
+          <input
+            id="expr"
+            type="text"
+            value="-Math.cos(14.134725*log(x))"
+            spellcheck="false"
+          />
+          <label for="xmin">Rango X</label>
+          <div class="row">
+            <input id="xmin" type="number" value="0" step="0.1" />
+            <input id="xmax" type="number" value="10" step="0.1" />
+          </div>
+          <label for="ymin">Rango Y (opcional: auto)</label>
+          <div class="row">
+            <input id="ymin" type="number" value="-2" step="0.1" />
+            <input id="ymax" type="number" value="2" step="0.1" />
+          </div>
+          <label for="samples">Puntos (mayor = más suave)</label>
+          <input
+            id="samples"
+            type="number"
+            value="1200"
+            min="100"
+            max="10000"
+            step="100"
+          />
+          <label for="grid">Mostrar grid</label>
+          <select id="grid">
+            <option value="true" selected>Sí</option>
+            <option value="false">No</option>
+          </select>
+
+          <button id="draw">Dibujar</button>
+          <button id="reset">Restablecer valores</button>
+          <div class="meta">
+            <small
+              >Ejemplos de expresión: -Math.cos(14.134725*log(x)), Math.sin(x),
+              Math.cos(x*2), Math.log(Math.abs(x)+1), Math.exp(-x*x/10),
+              0.1*(x*x)</small
+            >
+          </div>
+          <div class="footer">
+            Guarda este archivo como <strong>graficador_funcion.html</strong> y
+            ábrelo en tu navegador. No requiere servidor.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel canvas-wrap">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          "
+        >
+          <h1 id="title">f(x) = Math.sin(x)</h1>
+          <div style="display: flex; gap: 8px">
+            <button id="download">Descargar PNG</button>
+          </div>
+        </div>
+        <canvas id="plot"></canvas>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+          "
+        >
+          <div><small id="coords">Mover el ratón sobre la gráfica</small></div>
+          <div><small id="stats">—</small></div>
+        </div>
+      </div>
+    </div>
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>
