@@ -1,95 +1,193 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Graficador de función — Página única</title>
-    <link rel="stylesheet" href="assets/css/styles.css" />
-  </head>
-  
-  <body>
-    <div class="app">
-      <div class="panel">
-        <h1>Graficador interactivo de funciones</h1>
-        <div>
-          <label for="expr"
-            >Función f(x) — expresión en JavaScript (use Math.* o funciones
-            simples)</label
-          >
-          <input
-            id="expr"
-            type="text"
-            value="-Math.cos(14.134725*log(x))"
-            spellcheck="false"
-          />
-          <label for="xmin">Rango X</label>
-          <div class="row">
-            <input id="xmin" type="number" value="0" step="0.1" />
-            <input id="xmax" type="number" value="10" step="0.1" />
-          </div>
-          <label for="ymin">Rango Y (opcional: auto)</label>
-          <div class="row">
-            <input id="ymin" type="number" value="-2" step="0.1" />
-            <input id="ymax" type="number" value="2" step="0.1" />
-          </div>
-          <label for="samples">Puntos (mayor = más suave)</label>
-          <input
-            id="samples"
-            type="number"
-            value="1200"
-            min="100"
-            max="10000"
-            step="100"
-          />
-          <label for="grid">Mostrar grid</label>
-          <select id="grid">
-            <option value="true" selected>Sí</option>
-            <option value="false">No</option>
-          </select>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Graficador de funciones | Calculadora Científica</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
 
-          <button id="draw">Dibujar</button>
-          <button id="reset">Restablecer valores</button>
-          <div class="meta">
-            <small
-              >Ejemplos de expresión: -Math.cos(14.134725*log(x)), Math.sin(x),
-              Math.cos(x*2), Math.log(Math.abs(x)+1), Math.exp(-x*x/10),
-              0.1*(x*x)</small
-            >
-          </div>
-          <div class="footer">
-            Guarda este archivo como <strong>graficador_funcion.html</strong> y
-            ábrelo en tu navegador. No requiere servidor.
-          </div>
+<body>
+<div class="app">
+    <!-- Panel izquierdo -->
+    <div class="panel panel-left">
+        <div class="panel-header">
+            <span class="logo">📐</span>
+            <h1>Graficador <span class="highlight">Math</span></h1>
         </div>
-      </div>
 
-      <div class="panel canvas-wrap">
-        <div
-          style="
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-          "
-        >
-          <h1 id="title">f(x) = Math.sin(x)</h1>
-          <div style="display: flex; gap: 8px">
-            <button id="download">Descargar PNG</button>
-          </div>
+        <!-- Sección: Expresión -->
+        <div class="section">
+            <div class="section-label">
+                <span class="section-icon">ƒ</span>
+                <span>Expresión f(x) =</span>
+            </div>
+            <div class="expr-container">
+                <input id="expr" type="text" value="-Math.cos(14.134725*Math.log(x))" spellcheck="false" autofocus>
+                <button class="btn-icon" id="clearInput" title="Limpiar expresión">✕</button>
+            </div>
         </div>
-        <canvas id="plot"></canvas>
-        <div
-          style="
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 8px;
-          "
-        >
-          <div><small id="coords">Mover el ratón sobre la gráfica</small></div>
-          <div><small id="stats">—</small></div>
+
+        <!-- Sección: Botonera científica -->
+        <div class="section">
+            <div class="section-label">
+                <span class="section-icon">⌨</span>
+                <span>Botonera científica</span>
+            </div>
+            <div class="math-keyboard">
+                <div class="kb-section-label">Trigonométricas</div>
+                <div class="key-row">
+                    <button class="math-btn func" data-insert="Math.sin(" title="Seno">sin</button>
+                    <button class="math-btn func" data-insert="Math.cos(" title="Coseno">cos</button>
+                    <button class="math-btn func" data-insert="Math.tan(" title="Tangente">tan</button>
+                    <button class="math-btn func" data-insert="Math.asin(" title="Arco seno">asin</button>
+                    <button class="math-btn func" data-insert="Math.acos(" title="Arco coseno">acos</button>
+                    <button class="math-btn func" data-insert="Math.atan(" title="Arco tangente">atan</button>
+                </div>
+                <div class="key-row">
+                    <button class="math-btn func" data-insert="Math.sinh(" title="Seno hiperbólico">sinh</button>
+                    <button class="math-btn func" data-insert="Math.cosh(" title="Coseno hiperbólico">cosh</button>
+                    <button class="math-btn func" data-insert="Math.tanh(" title="Tangente hiperbólica">tanh</button>
+                    <button class="math-btn func" data-insert="Math.log(" title="Logaritmo natural">log</button>
+                    <button class="math-btn func" data-insert="Math.log10(" title="Logaritmo base 10">log₁₀</button>
+                    <button class="math-btn func" data-insert="Math.exp(" title="Exponencial eˣ">eˣ</button>
+                </div>
+                <div class="kb-divider"></div>
+                <div class="kb-section-label">Operaciones</div>
+                <div class="key-row">
+                    <button class="math-btn op" data-insert="+" title="Suma">+</button>
+                    <button class="math-btn op" data-insert="-" title="Resta">−</button>
+                    <button class="math-btn op" data-insert="*" title="Multiplicación">×</button>
+                    <button class="math-btn op" data-insert="/" title="División">÷</button>
+                    <button class="math-btn op" data-insert="**" title="Potencia">^</button>
+                    <button class="math-btn special" data-insert="Math.sqrt(" title="Raíz cuadrada">√</button>
+                    <button class="math-btn special" data-insert="Math.cbrt(" title="Raíz cúbica">∛</button>
+                    <button class="math-btn special" data-insert="Math.abs(" title="Valor absoluto">|x|</button>
+                </div>
+                <div class="kb-divider"></div>
+                <div class="kb-section-label">Potencia &amp; redondeo</div>
+                <div class="key-row">
+                    <button class="math-btn" data-insert="**2" title="Elevar al cuadrado">x²</button>
+                    <button class="math-btn" data-insert="**3" title="Elevar al cubo">x³</button>
+                    <button class="math-btn special" data-insert="Math.pow(x," title="Potencia general">xʸ</button>
+                    <button class="math-btn func" data-insert="Math.floor(" title="Piso / redondear hacia abajo">floor</button>
+                    <button class="math-btn func" data-insert="Math.ceil(" title="Techo / redondear hacia arriba">ceil</button>
+                    <button class="math-btn func" data-insert="Math.round(" title="Redondear">round</button>
+                </div>
+                <div class="kb-divider"></div>
+                <div class="kb-section-label">Constantes &amp; edición</div>
+                <div class="key-row">
+                    <button class="math-btn const" data-insert="Math.PI" title="Pi (π ≈ 3.1416)">π</button>
+                    <button class="math-btn const" data-insert="Math.E" title="Número de Euler (e ≈ 2.718)">e</button>
+                    <button class="math-btn" data-insert="(" title="Paréntesis izquierdo">(</button>
+                    <button class="math-btn" data-insert=")" title="Paréntesis derecho">)</button>
+                    <button class="math-btn var" data-insert="x" title="Variable x">x</button>
+                    <button class="math-btn clear-btn" id="backspace" title="Borrar último carácter">⌫</button>
+                </div>
+            </div>
         </div>
-      </div>
+
+        <!-- Sección: Parámetros del gráfico -->
+        <div class="section">
+            <div class="section-label">
+                <span class="section-icon">⚙</span>
+                <span>Parámetros del gráfico</span>
+            </div>
+
+            <div class="param-group">
+                <div class="param-label">Rango X</div>
+                <div class="row">
+                    <div class="param-field">
+                        <span class="param-sub">Min</span>
+                        <input id="xmin" type="number" value="0" step="0.5">
+                    </div>
+                    <div class="param-field">
+                        <span class="param-sub">Max</span>
+                        <input id="xmax" type="number" value="10" step="0.5">
+                    </div>
+                </div>
+            </div>
+
+            <div class="param-group">
+                <div class="param-label">Rango Y <span class="param-hint">(vacío = auto)</span></div>
+                <div class="row">
+                    <div class="param-field">
+                        <span class="param-sub">Min</span>
+                        <input id="ymin" type="number" value="" placeholder="auto">
+                    </div>
+                    <div class="param-field">
+                        <span class="param-sub">Max</span>
+                        <input id="ymax" type="number" value="" placeholder="auto">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row row-params">
+                <div class="param-field" style="flex:1">
+                    <div class="param-label">Resolución</div>
+                    <input id="samples" type="number" value="1800" min="200" max="8000">
+                </div>
+                <div class="param-field" style="flex:1">
+                    <div class="param-label">Cuadrícula</div>
+                    <select id="grid">
+                        <option value="true">Activada</option>
+                        <option value="false">Desactivada</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="section section-actions">
+            <button id="draw" class="btn-primary">
+                <span class="btn-icon-prepend">▶</span>
+                Dibujar gráfica
+            </button>
+            <button id="reset" class="btn-secondary">
+                <span class="btn-icon-prepend">⟳</span>
+                Restablecer
+            </button>
+        </div>
+
+        <div class="footer">
+            <span class="footer-dot">●</span>
+            Los botones insertan sintaxis JavaScript válida
+            <span class="footer-sep">|</span>
+            <code>√(x+1)</code> → <code>Math.sqrt(x+1)</code>
+        </div>
     </div>
-    <script src="assets/js/script.js"></script>
-  </body>
+
+    <!-- Panel derecho: Gráfico -->
+    <div class="panel panel-right">
+        <div class="canvas-header">
+            <div class="canvas-title">
+                <span class="canvas-icon">📊</span>
+                <span id="title">f(x) = -Math.cos(14.134725·log(x))</span>
+            </div>
+            <div class="canvas-actions">
+                <span class="calc-badge" id="calcTime" title="Tiempo de cálculo">< 1ms</span>
+                <button id="download" class="btn-download" title="Descargar como PNG">📸 PNG</button>
+            </div>
+        </div>
+        <div class="canvas-body">
+            <canvas id="plot"></canvas>
+            <div class="loading-overlay" id="loadingOverlay">
+                <div class="spinner"></div>
+                <span>Calculando...</span>
+            </div>
+        </div>
+        <div class="info-bar">
+            <span id="coords" class="coords-display">
+                <span class="coords-icon">🖱</span>
+                <span class="coords-text">Mouse sobre la gráfica</span>
+            </span>
+            <span id="stats" class="stats-display">📊 —</span>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="assets/js/script.js"></script>
+</body>
 </html>
